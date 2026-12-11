@@ -1,0 +1,16 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
+const context={window:{}};vm.createContext(context);vm.runInContext(fs.readFileSync(path.resolve(__dirname,'../assets/js/config/vat-invoice-data.js'),'utf8'),context);
+const api=context.window.VatInvoices;
+const row=(id,date='2024-02-29',amount=100,extra={})=>({id,company:'甲公司',counterparty:'乙公司',side:'sales',date,amount,tax:amount*.13,inMaster:false,status:'正常',...extra});
+assert.deepEqual([...api.identify('1',[row('a'),row('b','2024-02-24'),row('c','2024-02-29',50)])],['a']);
+assert.equal(api.identify('2',Array.from({length:5},(_,i)=>row('v'+i,undefined,100,{status:'作废'}))).size,0);
+assert.equal(api.identify('2',Array.from({length:6},(_,i)=>row('v'+i,undefined,100,{status:'作废'}))).size,6);
+assert.equal(api.identify('3',Array.from({length:6},(_,i)=>row('w'+i,'2024-03-02'))).size,6);
+assert.equal(api.identify('3',Array.from({length:6},(_,i)=>row('w'+i,'2024-03-04'))).size,0);
+assert.equal(api.identify('4',[row('a'),row('b',undefined,100,{inMaster:true})]).size,1);
+assert.equal(api.identify('5',Array.from({length:13},(_,i)=>row('f'+i))).size,13);
+assert.deepEqual([...api.identify('6',[row('a'),row('b',undefined,50),row('c',undefined,68)])],['a']);
+assert.equal(api.identify('7',[row('a'),row('b',undefined,20,{side:'purchase'})]).size,0);
+assert.equal(api.identify('7',[row('a'),row('b',undefined,60,{side:'purchase'})]).size,2);
+assert.equal(api.routines.length,7);assert.equal(api.rows.length,432);
+console.log('PASS: seven VAT routines, strict threshold boundaries, month end, weekends, master scope, repeated invoices, round amounts and tax overlap.');

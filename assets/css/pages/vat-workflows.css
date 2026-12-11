@@ -1,0 +1,137 @@
+body .vat-page .vw-card,body .vat-page .vw-result-card{margin:0 0 10px;border:1px solid #dbe5f0;border-radius:6px;box-shadow:0 1px 3px #203b5b06;}
+.vw-tabs,.vw-steps,.vw-sidebar-tabs{display:flex;align-items:center;gap:4px;}
+.vw-tabs button,.vw-steps button,.vw-sidebar-tabs button{border:0;background:transparent;color:#708198;font:inherit;font-size:12px;padding:7px 12px;cursor:pointer;}
+.vw-tabs button.is-active,.vw-steps button.is-active,.vw-sidebar-tabs button.is-active{background:#eaf2ff;color:#245eab;box-shadow:inset 0 -2px #2f6fed;font-weight:600;}
+.vw-steps{padding:0 0 8px;}.vw-steps button{font-size:13px;padding:7px 16px;}
+.vw-query-form{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+.vw-query-form label{display:flex;align-items:center;gap:6px;font-size:11px;color:#60748f;}
+.vat-page :is(.vw-query-form input,.vw-query-form select,.vw-criteria input,.vw-criteria select,.vw-tax-table input){box-sizing:border-box;height:27px;border:1px solid #d7e2ee;border-radius:4px;padding:3px 6px;font:inherit;font-size:11px;background:#fff;color:#405674;}
+.vw-query-form input[name=search]{width:210px;}.vw-query-form input[type=date]{width:130px;}
+.vw-metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:1px solid #e5ecf4;margin-bottom:8px;}
+.vw-metrics>div{padding:6px 10px;min-width:0;border-right:1px solid #edf1f6;}.vw-metrics>div:last-child{border:0;}
+.vw-metrics span:not([data-audit-amount-k]){display:block;color:#8392a6;font-size:10px;margin-bottom:4px;}.vw-metrics b{display:block;color:#30455f;font-size:13px;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;}
+.vw-table-toolbar{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:30px;margin-bottom:6px;}.vw-table-toolbar>span{margin-right:auto;color:#8a98ab;font-size:11px;}
+.vw-table-scroll{max-width:100%;overflow:auto;border:1px solid #e2eaf3;border-radius:4px;}
+body .vat-page .vw-table-scroll table{table-layout:fixed;border-collapse:collapse;width:100%;font-size:11px;}
+body .vat-page .vw-table-scroll :is(th,td){box-sizing:border-box;height:31px;min-width:0;padding:5px 7px;border-bottom:1px solid #e8eef5;border-right:1px solid #edf2f7;line-height:1.5;}
+body .vat-page .vw-table-scroll th{background:#f4f8fd;color:#59708e;font-weight:600;white-space:normal;}
+.vw-table-scroll td{color:#405673;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.vw-table-scroll tbody tr:hover{background:#f8fbff;}
+body .vat-page .vw-invoice-table{min-width:1530px;}
+.vw-invoice-table th button{border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;}
+body .vat-page .vw-invoice-table .vw-select{width:32px;padding:0;text-align:center;position:sticky;left:0;background:#fff;z-index:2;}
+.vw-select input,.vw-rule input{width:14px;height:14px;margin:0;accent-color:#2f6fed;vertical-align:middle;}
+.vw-hit{color:#acb8c6;}.vw-hit.is-hit{color:#247c58;font-weight:700;}
+.vw-pager{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:8px 0 0;font-size:11px;color:#8190a5;}
+.vw-special-results{display:grid;grid-template-columns:260px minmax(0,1fr);gap:10px;min-height:560px;}
+.vw-rule-sidebar{border:1px solid #dbe5f0;border-radius:6px;background:#fff;overflow:hidden;}
+.vw-sidebar-tabs{border-bottom:1px solid #e5ecf4;}.vw-sidebar-tabs button{flex:1;}
+.vw-rule{display:grid;grid-template-columns:16px minmax(0,1fr);align-items:start;column-gap:7px;padding:10px 9px;border-left:3px solid transparent;border-bottom:1px solid #edf2f7;}
+.vw-rule.is-active{background:#eff5ff;border-left-color:#2f6fed;}.vw-rule>input{margin-top:3px;}
+.vw-rule-name{display:flex;align-items:start;justify-content:space-between;gap:5px;padding:0;border:0;background:none;text-align:left;font:inherit;color:#455d7b;font-size:11px;line-height:1.7;cursor:pointer;min-width:0;}
+.vw-rule-name>span{min-width:0;}.vw-rule-name b{flex:0 0 auto;color:#8394aa;font-size:10px;font-weight:400;white-space:nowrap;}
+.vw-rule small{grid-column:2;color:#98a5b6;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.vw-rule-name:disabled{color:#9ba8ba;cursor:default;}.vw-restore-all{margin:8px;border:1px solid #d8e4f2;border-radius:4px;background:#fff;color:#56769f;font-size:11px;padding:3px 7px;cursor:pointer;}
+.vw-result-card{min-width:0;}.vw-result-card .head .title{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px;}
+.vw-criteria{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:6px 0 10px;font-size:11px;color:#7b8ea6;}
+.vw-criteria label{display:inline-flex;align-items:center;gap:4px;}.vw-criteria input{width:86px;}.vw-criteria select{width:66px;}.vw-formula{font-size:10px;cursor:help;color:#8999ad;}
+body .vat-page .vw-rule-table{min-width:1100px;}.vw-rule-table .vw-criteria{margin:5px 0;}
+.vw-done{display:inline-flex;align-items:center;padding:2px 6px;border:1px solid #cce7d5;border-radius:4px;background:#edf8f0;color:#287c49;font-size:11px;white-space:nowrap;}
+.vw-link{border:0;background:none;color:#3c72b6;padding:3px 5px;cursor:pointer;font:inherit;font-size:11px;}
+.vw-hide-dialog{padding:18px;border:1px solid #d7e3ef;border-radius:6px;width:400px;max-width:calc(100vw - 32px);color:#425a78;}.vw-hide-dialog::backdrop{background:#142a4b55;}.vw-hide-dialog h3{margin:0;font-size:14px;}.vw-hide-dialog p{font-size:12px;}.vw-hide-dialog textarea{box-sizing:border-box;resize:vertical;width:100%;min-height:90px;border:1px solid #d9e3ee;border-radius:4px;padding:8px;font:inherit;font-size:12px;}.vw-hide-dialog form>div{display:flex;justify-content:flex-end;gap:8px;margin-top:12px;}
+.vw-head-actions{display:flex;align-items:center;gap:8px;margin-left:auto;}.vw-upload{display:inline-flex;align-items:center;cursor:pointer;}
+body .vat-page .vw-tax-table{min-width:1000px;}.vw-tax-table th:first-child{width:190px;}.vw-tax-table th:nth-child(2){width:95px;}.vw-tax-table th:last-child{width:220px;}.vw-tax-table td:nth-child(n+4):nth-child(-n+6){text-align:right;}
+.vw-tax-table input{width:100%;min-width:0;}.vw-tax-table input[readonly]{border-color:transparent!important;background:transparent!important;}.vw-muted{color:#a2adba;}.vw-status{color:#70859f;font-size:11px;}.vw-empty{padding:30px!important;text-align:center;color:#99a6b8;}
+.vat-top-header-summary{display:inline-flex;align-items:center;gap:10px;margin-left:auto;font-size:11px;white-space:nowrap;}.vat-top-header-summary>span{color:#8796a9;}.vat-top-header-summary>b{color:#386bbc;font-variant-numeric:tabular-nums;}
+.vat-file-popover{display:block;max-height:340px;overflow-y:auto;width:290px;}.vat-file-popover .vat-file-empty{padding:0;margin:0;line-height:1.7;}.vat-file-entry{display:grid;grid-template-columns:minmax(0,1fr) 32px;gap:5px 8px;padding:6px 0;border-bottom:1px solid #edf2f7;}.vat-file-entry:last-child{border:0;}.vat-file-entry>div{display:grid;grid-template-columns:54px minmax(0,1fr);grid-column:1;gap:6px;}.vat-file-entry span{color:#8693a4;font-size:10px;}.vat-file-entry b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#31465f;}.vat-file-entry>a{grid-column:2;grid-row:1/4;align-self:center;color:#2f6fed;font-size:11px;}
+body .vat-page button.vat-invoice-files img{display:block!important;flex:0 0 16px;width:16px!important;height:16px!important;max-width:none!important;opacity:1!important;}
+.vat-page [hidden]{display:none!important;}
+body .vat-page .vw-rule-name{height:auto!important;min-height:0!important;width:100%!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;white-space:normal!important;line-height:1.7!important;border-radius:0!important;}
+body .vat-page .vw-rule-name>span{white-space:normal!important;overflow-wrap:anywhere;}
+body .vat-page :is(.vw-tabs,.vw-steps,.vw-sidebar-tabs) button.is-active{background:#eaf2ff!important;border-color:#afc8eb!important;color:#245eab!important;}
+body .vat-page .vw-criteria label{width:auto!important;white-space:nowrap;flex-wrap:nowrap;}
+body .vat-page .vw-criteria label>span{width:auto!important;white-space:nowrap;}
+body .vat-page .vw-criteria input{width:86px!important;min-width:0!important;flex:0 0 86px;}
+body .vat-page .vw-query-form label{flex:0 0 auto;white-space:nowrap;flex-wrap:nowrap;}
+body .vat-page .vw-invoice-table th[data-vw-sort="company"],body .vat-page .vw-invoice-table th[data-vw-sort="counterparty"]{width:140px;}
+body .vat-page .vw-invoice-table th[data-vw-sort="taxNo"],body .vat-page .vw-invoice-table th[data-vw-sort="cpTaxNo"]{width:145px;}
+body .vat-page .vw-invoice-table th[data-vw-sort="electronicNumber"]{width:155px;}
+body .vat-page .vw-invoice-table th[data-vw-sort="date"]{width:92px;}
+body .vat-page .vw-invoice-table th[data-vw-sort="status"]{width:64px;}
+.vw-tax-table td[rowspan]{vertical-align:middle;background:#fbfdff;}
+body .vat-page .vw-tax-table td.vw-amount{text-align:right!important;font-variant-numeric:tabular-nums;}
+body .vat-page .vw-invoice-table th[data-vw-sort="side"]{width:76px;}
+body .vat-page .vw-tax-table.vw-is-editing .ba-th-tools{opacity:.35;pointer-events:none;}
+.vw-result-card .head{gap:6px;}.vw-result-card .head .title{margin-right:auto;}
+.vw-special-overview .head{gap:6px;}.vw-special-overview .head .title{margin-right:auto;}
+.vw-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:16000;padding:9px 16px;border-radius:4px;background:#33455e;color:#fff;font-size:12px;box-shadow:0 5px 18px #233a5326;}
+.vw-toast[hidden]{display:none;}
+.vw-upload:has(input:disabled){opacity:.5;cursor:not-allowed;}
+/* Keep table-cell sizing native; the inner grid reserves a separate tools track. */
+body .vat-page table.table th:has(>.vat-th-content){padding:5px 7px!important;}
+body .vat-page .vat-th-content{display:grid!important;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:6px;width:100%;min-width:0;}
+body .vat-page .vat-th-label{min-width:0;white-space:normal!important;overflow-wrap:anywhere;line-height:1.4;}
+body .vat-page table th .vat-th-content>.ba-th-tools{position:static!important;inset:auto!important;transform:none!important;display:inline-flex!important;flex-wrap:nowrap!important;align-items:center;gap:3px;margin:0!important;float:none!important;width:auto!important;}
+body .vat-page table th .vat-th-content .ba-sort-icons{flex-shrink:0;}
+body .vat-page .vw-metrics{margin:0 0 6px;padding:5px 0;gap:0;}
+body .vat-page .vw-metrics>div{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:1px 10px;min-height:22px;}
+body .vat-page .vw-metrics>div>span{display:inline;margin:0;white-space:nowrap;font-size:11px;}
+body .vat-page .vw-metrics b{display:inline;font-size:12px;white-space:nowrap;}
+body .vat-page .vat-sales,body .vat-page .vat-sales b{color:#168475!important;}
+body .vat-page .vat-purchase,body .vat-page .vat-purchase b{color:#b96916!important;}
+body .vat-page .vw-amount{text-align:right;font-variant-numeric:tabular-nums;}
+body .vat-page .vw-steps{gap:10px;min-height:34px;margin:0 0 6px;padding:3px 10px;border:1px solid #edf2f7;border-radius:6px;background:#fff;}
+body .vat-page .vw-steps button{display:inline-flex!important;align-items:center;gap:6px;min-height:26px!important;height:auto!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-size:12px;color:#7a889d!important;}
+body .vat-page .vw-steps button.is-active{color:#2f6fed!important;}
+.vw-step-number{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1px solid #dce5f0;border-radius:50%;background:#f8fafd;font-size:10px;}
+.vw-steps .is-active .vw-step-number{background:#2f6fed;border-color:#2f6fed;color:#fff;}
+.vw-step-connector{width:28px;height:1px;background:#dce5f0;}
+body .vat-page .vw-sidebar-tabs{margin:6px 8px;padding:2px;gap:3px;border:0;border-radius:5px;background:#edf2f8;}
+body .vat-page .vw-sidebar-tabs button{min-width:0;min-height:26px!important;height:auto!important;border:0!important;padding:3px 5px!important;border-radius:3px!important;background:transparent!important;box-shadow:none!important;font-size:12px;color:#64748b!important;}
+body .vat-page .vw-sidebar-tabs button.is-active{background:#2f6fed!important;color:#fff!important;box-shadow:0 1px 3px #2f6fed29!important;}
+body .vat-page .vw-rule>input{appearance:none!important;position:relative;width:14px!important;height:14px!important;min-width:14px;border:1px solid #c6d5e9;border-radius:50%!important;background:#fff;cursor:pointer;}
+body .vat-page .vw-rule>input:checked{border-color:#2f6fed;background:#2f6fed;}
+body .vat-page .vw-rule>input:checked::after{content:'';position:absolute;left:4px;top:2px;width:3px;height:6px;border:solid #fff;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);}
+body .vat-page .vw-rule>input:focus-visible{outline:2px solid #93b8f5;outline-offset:2px;}
+body .vat-page .vw-rule-name>span{overflow:hidden;}
+body .vat-page .vw-rule-name strong{display:block;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+body .vat-page .vw-rule-name small{display:block;margin-top:2px;font-weight:400;line-height:1.4;}
+body .vat-page .vw-rule-name b{color:#d35070;}
+body .vat-page .vw-rule{padding:9px 8px;}
+body .vat-page .vw-rule.is-active{border-radius:5px;background:#f2f6ff;}
+body .vat-page .vw-rule.is-active strong{color:#2f6fed;}
+body .vat-page .vw-invoice-table th[data-vw-sort^="routine-"]{width:46px;text-align:center;}
+body .vat-page .vw-invoice-table th[data-vw-sort="hitCount"]{width:90px;}
+body .vat-page .vw-invoice-table .vw-matrix-cell{text-align:center;}
+body .vat-page .vw-invoice-table .vw-active-routine{background:#eaf2ff!important;}
+body .vat-page .vw-matrix-table{min-width:1910px;}
+body .vat-page .vw-matrix-table .vw-hit.is-hit{color:#d64f70;}
+body .vat-page .vw-tabs button{height:auto!important;min-height:30px!important;border:0!important;border-radius:0!important;background:transparent!important;padding:5px 12px!important;box-shadow:none!important;}
+body .vat-page .vw-tabs button.is-active{background:transparent!important;border-bottom:2px solid currentColor!important;}
+body .vat-page .vw-tabs button[data-invoice-side=sales].is-active{color:#168475!important;}
+body .vat-page .vw-tabs button[data-invoice-side=purchase].is-active{color:#b96916!important;}
+body .vat-page .vw-result-card>.head{display:flex;flex-wrap:wrap;justify-content:flex-start;padding:6px 10px;}
+body .vat-page .vw-result-card>.head .title{flex:0 1 auto;max-width:420px;margin:0;}
+body .vat-page .vw-result-card>.head .vw-criteria{flex:1 1 auto;margin:0 4px;gap:4px 8px;}
+.vw-hit-badge{padding:3px 6px;border-radius:4px;background:#fff0f4;color:#d35070;font-size:11px;white-space:nowrap;}
+body .vat-page .vw-invoice-table th:is([data-vw-sort=amount],[data-vw-sort=tax],[data-vw-sort=total]){width:94px;}
+body .vat-page .vw-invoice-table th:is([data-vw-sort=invoiceCode],[data-vw-sort=invoiceNumber]){width:105px;}
+body .vat-page .vw-invoice-table th[data-vw-sort=summary]{width:120px;}
+body .vat-page .vw-invoice-table th[data-vw-sort=related]{width:92px;}
+body .vat-page .vw-invoice-table .vat-th-label{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;}
+body .vat-page .vw-invoice-table{min-width:100%;}
+body .vat-page .vw-result-tabs{display:flex;align-items:center;gap:18px;min-height:32px;margin:0 0 7px;border-bottom:1px solid #e2eaf5;}
+body .vat-page .vw-result-tabs button{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;height:32px!important;min-height:32px!important;padding:4px 8px!important;font-size:12px;font-weight:600;color:#7a8ba5;cursor:pointer;}
+body .vat-page .vw-result-tabs button[aria-selected=true]{color:#2f6fed!important;border-bottom:2px solid #2f6fed!important;}
+.vw-result-selection{margin-left:auto;color:#8a98ab;font-size:10px;}
+body .vat-page .vw-model-table thead th{height:30px;}
+body .vat-page .vw-financial-group{background:#f3f8fb!important;text-align:center;}
+body .vat-page .vw-rule-table{min-width:100%;}
+body .vat-page .vw-rule-table td[data-vw-key=name]{white-space:normal;line-height:1.6;text-align:left;}
+body .vat-page .vw-rule-table td[data-vw-key=criteria]{white-space:normal;text-align:left;}
+body .vat-page .vw-rule-table td[data-vw-key=criteria] .vw-criteria{gap:5px 10px;margin:2px 0;}
+body .vat-page .vw-rule-table td[data-vw-key=status]{text-align:center;}
+body .vat-page .vw-rule-table td[data-vw-key^=sales_],body .vat-page .vw-rule-table td[data-vw-key^=purchase_]{text-align:right;font-variant-numeric:tabular-nums;}
+body .vat-page .vw-rule-table .vat-th-label{white-space:nowrap!important;}
+@media(max-width:1000px){.vw-special-results{grid-template-columns:210px minmax(0,1fr);}.vw-metrics{grid-template-columns:repeat(3,minmax(0,1fr));}.vw-head-actions{flex-wrap:wrap;}}
+@media(max-width:650px){.vw-special-results{grid-template-columns:minmax(0,1fr);}.vw-rule-sidebar{max-height:250px;overflow:auto;}.vw-metrics{grid-template-columns:repeat(2,minmax(0,1fr));}.vw-query-form label{flex-wrap:wrap;}.vw-tax-table{min-width:900px;}.vat-top-header-summary{gap:5px;font-size:10px;}}

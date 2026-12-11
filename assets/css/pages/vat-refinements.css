@@ -1,0 +1,27 @@
+body .vat-business-insight-grid{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr)!important;}
+body .vat-top-summary{display:flex;align-items:center;gap:8px;padding:8px 0;font-size:11px;}
+.vat-top-summary span{color:#8390a2;white-space:nowrap;}.vat-top-summary b{margin-left:auto;color:#3869bc;font-variant-numeric:tabular-nums;}
+body .vat-top-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:6px;min-height:29px;padding:2px 0;background:none;border:0;}
+body .vat-top-row em.vat-rank{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#edf2f8;color:#64748b;font-size:10px;font-style:normal;}
+body .vat-top-row .vat-rank-1{background:#fff0b3!important;color:#9b6d08!important;}body .vat-top-row .vat-rank-2{background:#e2e8f0!important;color:#61748c!important;}body .vat-top-row .vat-rank-3{background:#f7e6ce!important;color:#a37636!important;}
+body .vat-top-row span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}body .vat-top-row b{font-size:11px;font-weight:500;font-variant-numeric:tabular-nums;}
+body .vat-page .vat-overview-table{table-layout:fixed!important;min-width:1100px!important;width:100%!important;}
+body .vat-page .vat-overview-table :is(th,td){padding:4px 5px!important;font-size:11px!important;line-height:1.4;overflow:hidden;text-overflow:ellipsis;}
+body .vat-page .vat-overview-table th{white-space:normal!important;overflow-wrap:anywhere;}
+body .vat-page .vat-overview-table td{white-space:nowrap;}
+body .vat-page .vat-fixed-first-two{--vat-sticky-company-width:150px;--vat-sticky-tax-width:160px;}
+body .vat-page .vat-fixed-first-two :is(th,td){min-width:0!important;}
+body .vat-page table.vat-structure-table{width:var(--vat-refined-table-width,1100px)!important;min-width:100%!important;}
+body .vat-page table.vat-structure-table .vat-structure-sticky-1{left:0!important;width:160px!important;min-width:160px!important;max-width:160px!important;}
+body .vat-page table.vat-structure-table .vat-structure-sticky-2{left:160px!important;width:46px!important;min-width:46px!important;max-width:46px!important;}
+body .vat-page table.vat-structure-table .vat-structure-sticky-3{left:206px!important;width:78px!important;min-width:78px!important;max-width:78px!important;}
+body :is(#vatTaxOverviewTable,#vatMissingBuyerSellerTable) thead tr:first-child>th:first-child,body :is(#vatTaxOverviewTable,#vatMissingBuyerSellerTable) tbody td:first-child{width:150px!important;}
+body :is(#vatTaxOverviewTable,#vatMissingBuyerSellerTable) thead tr:first-child>th:nth-child(2),body :is(#vatTaxOverviewTable,#vatMissingBuyerSellerTable) tbody td:nth-child(2){width:160px!important;}
+body #vatMissingBuyerSellerTable .ba-note-input{width:100%;min-width:0;max-width:100%;box-sizing:border-box;}
+.vat-invoice-files{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-left:3px;padding:0;background:none;border:0;color:#4985c7;cursor:pointer;vertical-align:middle;}
+body .vat-page button.vat-invoice-files{width:24px!important;height:24px!important;min-width:24px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;}
+body .vat-page button.vat-invoice-files .vat-file-search{width:14px!important;height:14px!important;min-width:14px!important;}
+.vat-file-search{display:block;width:14px;height:14px;background:currentColor;mask:url('../../icons/lucide/search.svg') center/contain no-repeat;-webkit-mask:url('../../icons/lucide/search.svg') center/contain no-repeat;}
+.vat-files-dialog{width:560px;max-width:calc(100vw - 32px);max-height:80vh;overflow:auto;box-sizing:border-box;padding:16px;border:1px solid #d9e2ee;border-radius:6px;color:#40516a;font-size:12px;}
+.vat-files-dialog::backdrop{background:#1d2d4655;}.vat-files-dialog header{display:flex;justify-content:space-between;align-items:center;}.vat-files-dialog header button{border:0;background:none;font-size:22px;color:#8290a3;cursor:pointer;}.vat-files-dialog table{width:100%;border-collapse:collapse;}.vat-files-dialog :is(td,th){text-align:left;padding:8px;border-bottom:1px solid #e7edf4;}.vat-file-owner,.vat-file-empty{color:#7c8a9e;font-size:11px;}
+@media(max-width:900px){body .vat-business-insight-grid{grid-template-columns:minmax(0,1fr)!important;}}

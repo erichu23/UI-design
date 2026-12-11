@@ -1,4 +1,5 @@
 /* =============== 工具 =============== */
+window.auditUIReady=window.auditUIReady||function(callback){if(document.readyState==='complete')callback();else document.addEventListener('DOMContentLoaded',callback);};
 
   function auditFiscalYearLabel(year){
     const value=String(year??'').trim();
@@ -2385,6 +2386,7 @@
   }
 
   function applyTableFilters(table) {
+    if(table._auditTableAdapter){table._auditTableAdapter.filter(tableFilters.get(table)||new Map());return;}
     const filters = tableFilters.get(table);
     const rows = Array.from(table.tBodies[0]?.rows || []);
     rows.forEach(row => {
@@ -2426,6 +2428,7 @@
   }
 
   function sortTableByColumn(table, index, dir, th) {
+    if(table._auditTableAdapter){table._auditTableAdapter.sort(index,dir);return;}
     const tbody = table.tBodies[0];
     if (!tbody) return;
     const rows = Array.from(tbody.rows);
@@ -2441,8 +2444,10 @@
         group.rows.forEach(row => tbody.appendChild(row));
       });
     } else {
-      rows.sort((a, b) => compareCell(getCellText(a, index), getCellText(b, index), dir));
-      rows.forEach(row => tbody.appendChild(row));
+      const pinned=table.dataset.keepSummary==='true'?rows.filter(row=>row.classList.contains('sum-row')):[];
+      const sortable=rows.filter(row=>!pinned.includes(row));
+      sortable.sort((a, b) => compareCell(getCellText(a, index), getCellText(b, index), dir));
+      pinned.concat(sortable).forEach(row => tbody.appendChild(row));
     }
     table.querySelectorAll('th').forEach(item => item.classList.remove('ba-sort-asc', 'ba-sort-desc'));
     th.classList.add(dir === 'asc' ? 'ba-sort-asc' : 'ba-sort-desc');
@@ -2577,10 +2582,14 @@
     table.querySelectorAll('colgroup col').forEach((col,index) => {
       const isHidden = hiddenIndexes.has(index + 1);
       col.style.display = isHidden ? 'none' : '';
-      col.style.width = isHidden ? '0px' : '';
+      col.style.width = isHidden ? '0px' : (col.dataset.baBaseWidth ? `${Number(col.dataset.baBaseWidth)}px` : '');
       col.style.minWidth = isHidden ? '0px' : '';
       col.style.maxWidth = isHidden ? '0px' : '';
     });
+    if (table.dataset.baFixedColumnWidths === 'true') {
+      const width = Array.from(table.querySelectorAll('colgroup col')).reduce((sum,col,index)=>sum+(hiddenIndexes.has(index+1)?0:Number(col.dataset.baBaseWidth||0)),0);
+      table.style.width = `${width}px`;
+    }
     let style = document.getElementById(`ba-col-style-${key}`);
     if (!style) {
       style = document.createElement('style');
@@ -2709,11 +2718,12 @@
   function openFilterPopover(event, table, index, th) {
     event.stopPropagation();
     closeFilterPopovers();
-    const values = Array.from(new Set(Array.from(table.tBodies[0]?.rows || [])
+    const sourceValues=table._auditTableAdapter?.values(index);
+    const values = Array.from(new Set(sourceValues||Array.from(table.tBodies[0]?.rows || [])
       .filter(row => !row.classList.contains('wp-routine-group-row'))
       .map(row => getCellText(row, index))
-      .filter(Boolean))).slice(0, 80);
-    const filters = tableFilters.get(table) || new Map();
+      .filter(Boolean))).slice(0,sourceValues?1000:80);
+    const filters = table._auditTableAdapter?new Map(table._auditTableAdapter.filters):tableFilters.get(table) || new Map();
     const current = filters.get(index);
     const rangeMode = isRangeFilterColumn(th, values);
     const currentValues = current?.type === 'values'
@@ -2919,7 +2929,17 @@
             titleNodes.forEach(node => titleWrap.appendChild(node));
           }
         }
-        th.appendChild(tools);
+        if (th.closest('.vat-page,.real-data-root')) {
+          const content = document.createElement('span');
+          content.className = 'vat-th-content';
+          const title = document.createElement('span');
+          title.className = 'vat-th-label';
+          while (th.firstChild) title.appendChild(th.firstChild);
+          content.append(title, tools);
+          th.appendChild(content);
+        } else {
+          th.appendChild(tools);
+        }
         tools.querySelector('.ba-sort-up')?.addEventListener('click', ev => {
           ev.stopPropagation();
           sortTableByColumn(table, index, 'asc', th);
@@ -3278,8 +3298,13 @@
     initStatementStickyHeader();
   }
 
+  window.BankTableTools=Object.freeze({
+    enhance(table){if(!table)return;enhanceTable(table);applyCustomizedColumns(table);},
+    closeFilters:closeFilterPopovers
+  });
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initBankTableTools);
+    window.auditUIReady(initBankTableTools);
   } else {
     initBankTableTools();
   }

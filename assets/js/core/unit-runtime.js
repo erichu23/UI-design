@@ -37,6 +37,7 @@
   });
   const format = (value, sourceUnit='k') => formatNumber(convert(value, sourceUnit));
   const currentLabel = () => units[state.unit].label;
+  const renameUnits=text=>text.replace(/百万元|千元|万元|亿元/g,currentLabel()).replace(/([（(])元([）)])/g,(_,left,right)=>left+currentLabel()+right).replace(/单位([:：]\s*)元/g,(_,separator)=>'单位'+separator+currentLabel()).replace(/^元$/,currentLabel());
 
   function replaceExplicitAmounts(text){
     return text.replace(/(-?[\d,]+(?:\.\d+)?)\s*(百万元|千元|万元|亿元|百万|万|亿|元|K|W|M|B)(?![A-Za-z])/g,
@@ -49,14 +50,13 @@
   function transformTextNode(node){
     const parent = node.parentElement;
     if (!parent || /^(SCRIPT|STYLE|TEXTAREA|OPTION|SVG|CANVAS)$/i.test(parent.tagName)) return;
-    if (parent.closest('[data-audit-unit-ignore]')) return;
+    if (parent.closest('[data-audit-unit-ignore],[data-audit-amount-k],[data-audit-amount-yuan],[data-audit-amount-w]')) return;
     const source = originalText.has(node) ? originalText.get(node) : node.nodeValue;
-    if (!source || !/(百万元|千元|万元|亿元|百万|K|W|M|B|\d[\d,.]*\s*(?:万|亿|元))/.test(source)) return;
+    if (!source || !/(百万元|千元|万元|亿元|百万|K|W|M|B|[（(]元[）)]|\d[\d,.]*\s*(?:万|亿|元))/.test(source)) return;
     if (!originalText.has(node)) originalText.set(node, source);
     parent.dataset.auditUnitExplicit = 'true';
     let transformed = /\d/.test(source) ? replaceExplicitAmounts(source) : source;
-    transformed = transformed
-      .replace(/百万元|千元|万元|亿元/g, currentLabel())
+    transformed = renameUnits(transformed)
       .replace(/（万）/g, `（${currentLabel()}）`)
       .replace(/单位[:：]\s*万(?!元)/g, `单位：${currentLabel()}`);
     if (node.nodeValue !== transformed) node.nodeValue = transformed;
@@ -94,11 +94,12 @@
   function isAmountHeader(header){
     if (!header) return false;
     if (/(占比|比例|税率|数量|笔数|次数|日期|时间|期间|年度|月份|账号|编号|序号|家数|人数)/.test(header)) return false;
-    return /(金额|余额|价税合计|税额|总额|流入|流出|差异|资金|发票)/.test(header);
+    return /(金额|余额|价税合计|税额|总额|流入|流出|票差|差异|资金|发票)/.test(header);
   }
 
   function formatNumericElement(element, sourceUnit='k'){
     if (!element || element.querySelector('input,select,button,svg,canvas')) return;
+    if (element.closest('[data-audit-unit-ignore],[data-audit-amount-k],[data-audit-amount-yuan],[data-audit-amount-w]')) return;
     if (element.matches('[data-audit-unit-explicit]') || element.querySelector('[data-audit-unit-explicit]')) return;
     const rawText = element.textContent?.trim();
     if (!rawText || !/^-?[\d,]+(?:\.\d+)?$/.test(rawText)) return;
@@ -118,7 +119,7 @@
     Array.from(table.tBodies || []).forEach(body => {
       Array.from(body.rows).forEach(row => {
         Array.from(row.cells).forEach((cell, index) => {
-          if (cell.matches('[data-audit-unit-ignore]') || cell.querySelector('[data-audit-unit-ignore]')) return;
+          if (cell.matches('[data-audit-unit-ignore],[data-audit-amount-k],[data-audit-amount-yuan],[data-audit-amount-w]') || cell.querySelector('[data-audit-unit-ignore],[data-audit-amount-k],[data-audit-amount-yuan],[data-audit-amount-w]')) return;
           if (!isAmountHeader(headers[index])) return;
           const target = cell.children.length === 1 && /^(STRONG|B|SPAN)$/i.test(cell.firstElementChild?.tagName || '')
             ? cell.firstElementChild : cell;
@@ -139,10 +140,11 @@
   }
 
   function transformSemanticAmounts(root){
-    root.querySelectorAll?.('[data-audit-amount-k]').forEach(cell => {
-      const value = parseNumber(cell.dataset.auditAmountK);
+    root.querySelectorAll?.('[data-audit-amount-k],[data-audit-amount-yuan],[data-audit-amount-w]').forEach(cell => {
+      const source=cell.hasAttribute('data-audit-amount-yuan')?'yuan':cell.hasAttribute('data-audit-amount-w')?'w':'k';
+      const value = parseNumber(cell.getAttribute('data-audit-amount-'+source));
       if (!Number.isFinite(value)) return;
-      const formatted = format(value, 'k');
+      const formatted = format(value, source);
       if (cell.textContent !== formatted) cell.textContent = formatted;
     });
     root.querySelectorAll?.('td.ds3-num-inflow').forEach(cell => transformAmountSequence(cell, 6));
@@ -154,7 +156,7 @@
   }
 
   function transformMetric(element){
-    if (!element || element.closest('table')) return;
+    if (!element || element.closest('table,[data-audit-unit-ignore],[data-audit-amount-k],[data-audit-amount-yuan],[data-audit-amount-w]')) return;
     const parentText = element.parentElement?.textContent || '';
     if (!/(金额|余额|总额|流入|流出|价税|税额|资金|发票)/.test(parentText)) return;
     formatNumericElement(element, 'k');
@@ -174,13 +176,13 @@
   }
 
   function detectUnit(text){
-    const match = String(text || '').match(/百万元|千元|万元|亿元|百万|万|亿/);
+    const match = String(text || '').match(/百万元|千元|万元|亿元|百万|万|亿|元/);
     return match ? unitAliases[match[0]] : null;
   }
 
   function replaceUnitLabels(value){
     if (typeof value === 'string') {
-      return replaceExplicitAmounts(value).replace(/百万元|千元|万元|亿元/g, currentLabel());
+      return renameUnits(replaceExplicitAmounts(value));
     }
     if (Array.isArray(value)) return value.map(replaceUnitLabels);
     if (!value || typeof value !== 'object') return value;
@@ -313,6 +315,26 @@
     scan,
     transformChartOption
   };
+
+  const forwardDisplay=()=>document.querySelectorAll('iframe').forEach(frame=>frame.contentWindow?.postMessage({type:'auditCompass:amount-display',unit:state.unit,decimals:state.decimals},'*'));
+  function setDisplay(unit,decimals){
+    if(!units[unit]||!Number.isInteger(decimals)||decimals<0||decimals>4)return;
+    const changed=unit!==state.unit||decimals!==state.decimals;
+    state.unit=unit;state.decimals=decimals;
+    try{localStorage.setItem(UNIT_KEY,unit);localStorage.setItem(DECIMAL_KEY,String(decimals));}catch(error){}
+    if(changed){
+      document.querySelectorAll('[_echarts_instance_]').forEach(element=>{const chart=window.echarts?.getInstanceByDom(element);if(chart&&!chart.isDisposed())chart.setOption(chart.getOption(),true);});
+      notifyReady();scan(document);
+    }
+    forwardDisplay();
+  }
+  document.addEventListener('load',event=>{if(event.target.tagName==='IFRAME')forwardDisplay();},true);
+
+  window.addEventListener('message',event=>{
+    if(window.parent===window||event.source!==window.parent||event.data?.type!=='auditCompass:amount-display')return;
+    const {unit,decimals}=event.data;
+    setDisplay(unit,decimals);
+  });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true});
   else start();

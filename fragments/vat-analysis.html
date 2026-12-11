@@ -9,6 +9,10 @@
   <link rel="stylesheet" href="../assets/css/pages/bank-analysis.css?v=20260622-tab-rebuild7"/>
   <link rel="stylesheet" href="../assets/css/pages/bank-analysis-compact.css?v=20260827-filter-popover1"/>
   <link rel="stylesheet" href="../assets/css/pages/vat-analysis.css?v=20260807-vat-note-modal1"/>
+  <link rel="stylesheet" href="../assets/css/pages/vat-refinements.css?v=20261210-workflows2"/>
+  <link rel="stylesheet" href="../assets/css/pages/account-action-details.css?v=20261210-1"/>
+  <link rel="stylesheet" href="../assets/css/pages/vat-workflows.css?v=20261210-overview6"/>
+  <link rel="stylesheet" href="../assets/css/pages/vat-business-analysis.css?v=20261211-1"/>
 </head>
 <body>
   <div class="vat-page">
@@ -498,10 +502,6 @@
                 <div class="vat-structure-panel-head"><span id="vatBusinessChartTitle">月度分年销项税构成（全体对手方）</span></div>
                 <div class="vat-structure-chart" id="vatBusinessStructureChart"></div>
               </div>
-              <div class="vat-structure-panel vat-master-panel">
-                <div class="vat-structure-panel-head"><span id="vatBusinessMasterTitle">发票购销方主档匹配（全体对手方）</span></div>
-                <div class="vat-master-chart" id="vatBusinessMasterChart"></div>
-              </div>
               <div class="vat-structure-panel vat-structure-top-panel">
                 <div class="vat-structure-panel-head"><span id="vatBusinessTopTitle">TOP20 对手方</span><em id="vatBusinessTopMetric">销项税</em></div>
                 <div class="vat-structure-top-list" id="vatBusinessTop20"></div>
@@ -612,8 +612,14 @@
     </div>
   </div>
 
+  <script defer src="../assets/js/pages/vat-refinements.js?v=20261210-table-tools3"></script>
+  <script defer src="../assets/js/config/vat-invoice-data.js?v=20261210-workflows2"></script>
+  <script defer src="../assets/js/core/audit-data.js?v=20261211-vat-business1"></script>
+  <script defer src="../assets/js/pages/vat-business-analysis.js?v=20261211-1"></script>
+  <script defer src="../assets/js/pages/vat-workflows.js?v=20261210-overview6"></script>
+  <script defer id="auditUnitRuntime" src="../assets/js/core/unit-runtime.js?v=20261211-real-units1"></script>
   <script defer src="../assets/js/core/year-expansion.js?v=20260920-1"></script>
-  <script defer src="../assets/js/core/shared.js?v=20260920-year-selection1"></script>
+  <script defer src="../assets/js/core/shared.js?v=20261210-vat-matrix4"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function(){
       document.querySelectorAll('#vatMissingBuyerSellerTable .group-row .expand-btn').forEach(function(btn){
@@ -651,7 +657,7 @@
         });
       });
       document.getElementById('vatQueryBtn')?.addEventListener('click', function(){
-        alert('已按当前筛选条件刷新增值税分析结果');
+        window.dispatchEvent(new CustomEvent('vat:scope-changed'));
       });
       const vatTrendRows = {
         2025: {
@@ -670,7 +676,7 @@
       let vatTrendChart = null;
       function renderVatTrendChart(){
         const el = document.getElementById('vatPurchaseSalesTrendChart');
-        if (!el || !window.echarts) return;
+        if (!el || !window.echarts || !el.clientWidth) return;
         const year = document.getElementById('vatTrendYear')?.value || '2025';
         const rows = vatTrendRows[year] || vatTrendRows[2025];
         const months = Array.from({ length: 12 }, function(_, index){ return String(index + 1).padStart(2, '0') + '月'; });
@@ -683,7 +689,8 @@
             axisPointer:{ type:'line', lineStyle:{ color:'#94a3b8', type:'dashed' } },
             formatter:function(params){
               const idx = params[0]?.dataIndex || 0;
-              return '<div style="font-size:12px;line-height:1.8"><b>' + year + '年' + months[idx] + '</b><br/>销项金额：' + rows.sales[idx].toLocaleString('zh-CN') + '<br/>进项金额：' + rows.purchase[idx].toLocaleString('zh-CN') + '</div>';
+              const fmt=value=>window.AuditUnit?.formatFromK(value)??value.toLocaleString('zh-CN');
+              return '<div style="font-size:12px;line-height:1.8"><b>' + year + '年' + months[idx] + '</b><br/>销项金额：' + fmt(rows.sales[idx]) + '<br/>进项金额：' + fmt(rows.purchase[idx]) + '</div>';
             }
           },
           legend:{
@@ -709,7 +716,7 @@
           },
           yAxis:{
             type:'value',
-            name:'金额',
+            name:'金额（千元）',
             nameGap:8,
             nameTextStyle:{ color:'#475569', fontSize:10, fontWeight:600 },
             splitLine:{ lineStyle:{ color:'#eef2f7' } },
@@ -908,9 +915,13 @@
           colgroup = document.createElement('colgroup');
           table.insertBefore(colgroup, table.firstChild);
         }
-        const metricCols = Array.from({ length:metricColumnCount }, function(){ return '<col style="width:112px">'; }).join('');
-        colgroup.innerHTML = '<col style="width:210px"><col style="width:90px"><col style="width:118px">' + metricCols;
-        table.style.minWidth = (418 + metricColumnCount * 112) + 'px';
+        const metricCols = Array.from({ length:metricColumnCount }, function(){ return '<col data-ba-base-width="78" style="width:78px">'; }).join('');
+        const businessCols = window.VatBusinessAnalysis?.colgroup() || '';
+        const businessWidth = window.VatBusinessAnalysis?.width || 0;
+        colgroup.innerHTML = '<col data-ba-base-width="160" style="width:160px"><col data-ba-base-width="46" style="width:46px"><col data-ba-base-width="78" style="width:78px">' + metricCols + businessCols;
+        table.style.width = Math.max(1100,284 + metricColumnCount * 78 + businessWidth) + 'px';
+        table.style.setProperty('--vat-refined-table-width',Math.max(1100,284 + metricColumnCount * 78 + businessWidth)+'px');
+        table.style.minWidth = '100%';
       }
       function renderVatStructure(scope){
         const prefix = scope === 'related' ? 'vatRelated' : 'vatBusiness';
@@ -919,7 +930,7 @@
         renderVatTypeCards(scope);
         const months = Array.from({ length:12 }, function(_, index){ return String(index + 1).padStart(2, '0') + '月'; });
         const chartEl = document.getElementById(prefix + 'StructureChart');
-        if (chartEl && window.echarts) {
+        if (chartEl && window.echarts && chartEl.clientWidth) {
           const chart = echarts.getInstanceByDom(chartEl) || echarts.init(chartEl, null, { renderer:'canvas', useDirtyRect:true });
           const salesColors = { 2023:'#b7e3d8', 2024:'#67b9a8', 2025:'#168475' };
           const purchaseColors = { 2023:'#f1d2aa', 2024:'#d99d52', 2025:'#b96916' };
@@ -950,7 +961,7 @@
             legend:{ top:0, right:6, itemWidth:9, itemHeight:6, textStyle:{ fontSize:10, color:'#64748b' }, selectedMode:false },
             grid:{ left:52, right:12, top:30, bottom:42 },
             xAxis:{ type:'category', data:months, axisLabel:{ fontSize:10, color:'#64748b' }, axisLine:{ lineStyle:{ color:'#dbe5f0' } }, axisTick:{ alignWithLabel:true } },
-            yAxis:{ type:'value', axisLabel:{ fontSize:10, color:'#64748b', formatter:function(v){ return Number(v).toLocaleString('zh-CN'); } }, splitLine:{ lineStyle:{ color:'#edf2f7' } } },
+            yAxis:{ type:'value', name:'税额（千元）',axisLabel:{ fontSize:10, color:'#64748b', formatter:function(v){ return Number(v).toLocaleString('zh-CN'); } }, splitLine:{ lineStyle:{ color:'#edf2f7' } } },
             dataZoom:[{ type:'slider', height:10, bottom:6, left:58, right:18, brushSelect:false, borderColor:'transparent', backgroundColor:'rgba(226,232,240,.42)', fillerColor:'rgba(37,99,235,.14)', handleSize:10, handleStyle:{ color:'#94a3b8', borderColor:'#94a3b8' }, moveHandleSize:0, showDetail:false, showDataShadow:false }],
             series:series
           }, true);
@@ -991,14 +1002,22 @@
         const topWrap = document.getElementById(prefix + 'Top20');
         if (topWrap) {
           const sorted = rows.slice().sort(function(a, b){ return vatMetricValue(b, mode) - vatMetricValue(a, mode); }).slice(0, 20);
-          const max = Math.max.apply(null, sorted.map(function(row){ return vatMetricValue(row, mode); }).concat([1]));
+          const total = rows.reduce(function(sum,row){return sum+vatMetricValue(row,mode);},0);
+          const topTotal = sorted.reduce(function(sum,row){return sum+vatMetricValue(row,mode);},0);
           document.getElementById(prefix + 'TopMetric').textContent = vatMetricLabel(mode);
-          document.getElementById(prefix + 'TopTitle').textContent = (scope === 'related' ? 'TOP20 关联方' : 'TOP20 对手方');
+          const topLabel=mode==='purchase'?'进项税额':mode==='sales'?'销项税额':'购销税额';
+          document.getElementById(prefix + 'TopTitle').textContent = 'Top20' + topLabel + '汇总';
+          const topHeader=document.getElementById(prefix+'TopTitle').parentElement;
+          let summary=topHeader.querySelector('.vat-top-header-summary');
+          if(!summary){summary=document.createElement('span');summary.className='vat-top-header-summary';topHeader.append(summary);}
+          summary.innerHTML='<span>占比 '+(total?topTotal/total*100:0).toFixed(1)+'%</span><b data-audit-amount-k="'+topTotal+'">'+vatFmt(topTotal)+'</b>';
+          document.getElementById(prefix+'TopMetric').hidden=true;
           topWrap.innerHTML = sorted.map(function(row, index){
             const value = vatMetricValue(row, mode);
             const cls = mode === 'purchase' ? 'is-purchase' : mode === 'compare' ? 'is-compare' : '';
-            return '<div class="vat-top-row ' + cls + '"><em>' + String(index + 1).padStart(2, '0') + '</em><span>' + row.name + '</span><b>' + vatFmt(value) + '</b><i style="width:' + Math.max(4, value / max * 100).toFixed(1) + '%"></i></div>';
+            return '<div class="vat-top-row ' + cls + '"><em class="vat-rank vat-rank-' + (index+1) + '">' + (index+1) + '</em><span title="' + row.name + '">' + row.name + '</span><b data-audit-amount-k="'+value+'">' + vatFmt(value) + '</b></div>';
           }).join('');
+          window.AuditUnit?.scan(topHeader);window.AuditUnit?.scan(topWrap);
         }
         const head = document.getElementById(prefix + 'StructureHead');
         const body = document.getElementById(prefix + 'StructureBody');
@@ -1014,7 +1033,7 @@
           const yearHeads = selectedYears.map(function(year){ return '<th colspan="' + colSpan + '" class="vat-year-head">' + (window.auditFiscalYearLabel ? window.auditFiscalYearLabel(year) : year) + '</th>'; }).join('');
           const yearSubs = selectedYears.flatMap(function(){ return cols; });
           const controls = window.AuditYearExpansion ? window.AuditYearExpansion.controls({ years:vatYears, selected:vatStructureState[scope].expandedYears, toggleId:prefix + 'YearToggle', pickerId:prefix + 'YearPicker' }) : '<span>合计</span>';
-          head.innerHTML = '<tr class="portrait-year-group-head"><th rowspan="2" class="vat-structure-sticky-1" data-fixed-column="true" data-sort="name">对手方名称</th><th rowspan="2" class="vat-structure-sticky-2" data-fixed-column="true" data-sort="blacklist">黑名单</th><th rowspan="2" class="vat-structure-sticky-3" data-fixed-column="true" data-sort="type">对手方类型</th><th colspan="' + colSpan + '" class="vat-year-head">' + controls + '</th>' + yearHeads + '</tr><tr class="portrait-year-sub-head">' + cols.concat(yearSubs).map(function(label){ return '<th>' + label + '</th>'; }).join('') + '</tr>';
+          head.innerHTML = '<tr class="portrait-year-group-head"><th rowspan="2" class="vat-structure-sticky-1" data-fixed-column="true" data-sort="name">对手方名称</th><th rowspan="2" class="vat-structure-sticky-2" data-fixed-column="true" data-sort="blacklist">黑名单</th><th rowspan="2" class="vat-structure-sticky-3" data-fixed-column="true" data-sort="type">对手方类型</th><th colspan="' + colSpan + '" class="vat-year-head">' + controls + '</th>' + yearHeads + (window.VatBusinessAnalysis?.groupHead() || '') + '</tr><tr class="portrait-year-sub-head">' + cols.concat(yearSubs).map(function(label){ return '<th>' + label + '</th>'; }).join('') + (window.VatBusinessAnalysis?.subHeads(mode) || '') + '</tr>';
           window.AuditYearExpansion?.bind({ years:vatYears, getSelected:function(){ return vatStructureState[scope].expandedYears; }, onChange:function(selected){ vatStructureState[scope].expandedYears=selected; renderVatStructure(scope); }, toggleId:prefix + 'YearToggle', pickerId:prefix + 'YearPicker' });
           const tableTotal = vatTableDenominator(rows, mode);
           const sortedRows = rows.slice().sort(function(a,b){ return vatMetricValue(b, mode) - vatMetricValue(a, mode); });
@@ -1027,7 +1046,7 @@
             const totalCells = vatMetricCells(totalRow, 'total', tableTotal, mode);
             const yearCells = selectedYears.map(function(year){ return vatMetricCells(row, year, tableTotal, mode); }).join('');
             const displayType = scope === 'related' ? row.category : row.type;
-            return '<tr><td class="vat-structure-sticky-1">' + row.name + '</td><td class="counterparty-blacklist-cell vat-structure-sticky-2">-</td><td class="vat-structure-sticky-3 portrait-type-cell vat-type-cell ' + vatTypeClass(displayType) + '">' + displayType + '</td>' + totalCells + yearCells + '</tr>';
+            return '<tr><td class="vat-structure-sticky-1">' + row.name + '</td><td class="counterparty-blacklist-cell vat-structure-sticky-2">-</td><td class="vat-structure-sticky-3 portrait-type-cell vat-type-cell ' + vatTypeClass(displayType) + '">' + displayType + '</td>' + totalCells + yearCells + (window.VatBusinessAnalysis?.cells(row, mode) || '') + '</tr>';
           }).join('');
           if (pager && window.renderAuditPager) {
             window.renderAuditPager(pager, {
@@ -1049,6 +1068,7 @@
         renderVatStructure('business');
         renderVatStructure('related');
       }
+      window.addEventListener('vat-business-data-ready', renderVatStructures);
       document.getElementById('vatBusinessStructureModes')?.addEventListener('click', function(ev){
         const btn = ev.target.closest('button[data-mode]');
         if (!btn) return;

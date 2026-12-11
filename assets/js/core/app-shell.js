@@ -213,17 +213,17 @@ function syncAmountDisplayControls(){
 }
 
 function reloadCurrentModuleForAmountDisplay(){
-  const frame = document.getElementById('module-frame');
-  try { frame?.contentWindow?.location.reload(); } catch (error) { if (frame) frame.src = frame.src; }
+  injectAmountUnitRuntime();
 }
 
 function injectAmountUnitRuntime(){
   const frame = document.getElementById('module-frame');
+  frame?.contentWindow?.postMessage({type:'auditCompass:amount-display',...getAmountDisplayState()},'*');
   const doc = frame?.contentDocument;
   if (!doc?.head || doc.getElementById('auditUnitRuntime')) return;
   const script = doc.createElement('script');
   script.id = 'auditUnitRuntime';
-  script.src = new URL('./assets/js/core/unit-runtime.js?v=20260906-decimal-default2', window.location.href).href;
+  script.src = new URL('./assets/js/core/unit-runtime.js?v=20261211-real-units1', window.location.href).href;
   doc.head.appendChild(script);
 }
 
